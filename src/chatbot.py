@@ -11,7 +11,8 @@ from features.conversation_state import (
     set_topic,
     conversation_state
 )
-
+# Temporary development patient
+PATIENT_ID = 1
 
 # Load saved vectorizer
 vectorizer = joblib.load("models/tfidf_vectorizer.pkl")
@@ -133,7 +134,7 @@ while True:
 
         print("Detected Context:", context)
 
-    history = get_history()
+    history = get_history(patient_id=PATIENT_ID)
 
     reply = get_response(
         emotion,
@@ -147,7 +148,8 @@ while True:
     remember(
         text,
         emotion,
-        context
+        context,
+        patient_id=PATIENT_ID
     )
 
     print("Loop completed.")
